@@ -33,9 +33,11 @@ ls -l
 ```
 
 > 截图2：本人clone后的仓库信息截图
+
 ![本人clone后的仓库信息](images/S1.png)
 
 > 截图3：本人clone后源码目录截图
+
 ![源码目录截图](images/源码目录截图.png)
 
 
@@ -85,10 +87,75 @@ ls -l
 ### 4. 模块依赖关系图
 
 > 可阅读渲染图：
+
 ![模块依赖图](images/architecture.png)
 
 > 可编辑图源文件：
+
 [`architecture.mmd`](./architecture.mmd)
+
+GitHub 暂不支持 .mmd 直接预览，完整源码已内嵌于下方代码块
+
+```mermaid
+graph TD
+    %% 样式定义
+    classDef layer3 fill:#f9d0c4,stroke:#e6a28a,stroke-width:2px,color:#333;
+    classDef layer2 fill:#fff2cc,stroke:#d6b656,stroke-width:2px,color:#333;
+    classDef layer1 fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px,color:#333;
+    classDef layer0 fill:#d5e8d4,stroke:#82b366,stroke-width:2px,color:#333;
+
+    %% Level 3: 终端应用与入口层
+    subgraph L3 ["上层应用包 (Level 3: 交付与入口)"]
+        coding-agent["coding-agent<br>编码 CLI 智能体"]:::layer3
+        env["env<br>远程 SSH 执行环境"]:::layer3
+    end
+
+    %% Level 2: 业务逻辑层
+    subgraph L2 ["中间能力包 (Level 2: 业务与状态编排)"]
+        agent["agent<br>带状态 AI 智能体"]:::layer2
+        durable["durable<br>持久化会话运行时"]:::layer2
+    end
+
+    %% Level 1: 核心服务层
+    subgraph L1 ["中间能力包 (Level 1: 核心引擎)"]
+        ai["ai<br>大模型统一 API 层"]:::layer1
+        chord["chord<br>跨进程对象运行时"]:::layer1
+    end
+
+    %% Level 0: 基础能力层
+    subgraph L0 ["底层基础包 (Level 0: 基础设施)"]
+        codemode["codemode<br>QuickJS WASM 沙箱"]:::layer0
+        mcp["mcp<br>MCP 协议客户端"]:::layer0
+        tui["tui<br>差分终端 UI 框架"]:::layer0
+        schema["schema<br>JSON 校验与类型推导"]:::layer0
+        telemetry["telemetry<br>遥测指标"]:::layer0
+    end
+
+    %% 连线：使用方 --> 被依赖方
+    coding-agent --> agent
+    coding-agent --> ai
+    coding-agent --> codemode
+    coding-agent --> mcp
+    coding-agent --> tui
+
+    env --> chord
+    env --> durable
+
+    agent --> ai
+    agent --> schema
+
+    durable --> chord
+    durable --> ai
+    durable --> codemode
+    durable --> schema
+    durable --> telemetry
+
+    chord --> schema
+    chord --> telemetry
+
+    ai --> schema
+    ai --> telemetry
+```
 
 ### 5. 思考题解答
 
