@@ -5,10 +5,9 @@
 ### 1. 小组Fork仓库说明
 组长将课程仓库Fork到小组Organization组织下，不放置在组长个人账号下。
 
-小组仓库地址：`https://github.com/open-source-slackers/pi-hunnu-2026`
+小组仓库地址：[https://github.com/open-source-slackers/pi-hunnu-2026](https://github.com/open-source-slackers/pi-hunnu-2026)
 
-实际clone地址：` https://github.com/open-source-slackers/pi-hunnu-2026.git`
-
+实际clone地址：[https://github.com/open-source-slackers/pi-hunnu-2026.git](https://github.com/open-source-slackers/pi-hunnu-2026.git)
 > 截图1：Fork到小组组织的GitHub仓库主页截图
 
 ![小组组织仓库主页](images/组织仓库.png)
